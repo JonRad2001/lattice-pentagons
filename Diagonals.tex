@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=28mm,noheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,tikz}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{blue}{HTML}{174862}
+\definecolor{sea}{HTML}{096E67}
+\definecolor{ink}{HTML}{152838}
+\definecolor{aside}{HTML}{466072}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=blue,linkcolor=blue,
+ pdftitle={Five diagonals and the symmetries of lattice pentagons},
+ pdfauthor={Jonathan Radeck (project lead), with GPT-6.3 Astra in Codex}}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3.3pt plus 0.6pt minus 0.5pt}
+\linespread{1.165}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{6pt}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\js}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\role}[1]{\par\noindent\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\scap}[1]{\textcolor{sea}{\sffamily\bfseries\small #1}}
+\newcommand{\parthead}[2]{\clearpage\pdfbookmark[1]{#2}{pg#1}%
+\noindent{\color{sea}\sffamily\bfseries\large #1}\quad
+{\color{blue}\sffamily\bfseries\LARGE #2}\par\nobreak\vspace{6pt}}
+\newcommand{\Note}[1]{\par\noindent{\small\color{aside}#1\par}}
+\newtheoremstyle{ourthm}{8pt}{5pt}{\itshape}{}{\color{blue}\bfseries}{.}{.45em}{}
+\theoremstyle{ourthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\renewcommand{\proofname}{\textcolor{blue}{Proof}}
+\begin{document}
+\setlength{\abovedisplayskip}{7.5pt plus 2pt minus 1.5pt}
+\setlength{\belowdisplayskip}{7.5pt plus 2pt minus 1.5pt}
+\color{ink}
+\newcommand{\sfpart}{\operatorname{sf}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Realize}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\newtheorem*{mainthm}{Main theorem}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\footnotepar}[1]{\par\vfill\Note{#1}}
+
+\pdfbookmark[1]{Main results}{pg1}
+\noindent\scap{DISCRETE GEOMETRY}\hspace{9pt}{\color{aside}\sffamily\small 31 December 2026}
+\par\vspace{6pt}
+{\raggedright\noindent\fontsize{25}{28}\selectfont\bfseries\color{blue}%
+Five diagonals and the symmetries\\
+of lattice pentagons\par}
+\vspace{7pt}
+\noindent\textbf{Jonathan Radeck}\enspace{\color{aside}Project lead \enspace / \enspace @JonRad2001}\\
+{\small\color{aside}Developed by GPT-6.3 Astra in Codex. Contributions are detailed in Section~14.}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+For an explicit set of primes $p$ of relative density $1/32$, there
+exist equilateral pentagons of squared side length $2p$ in $\Z^3$,
+yet every such pentagon has trivial symmetry group. At the same length
+a pentagon in $\Q^3$ can have a mirror plane. We also give a geometric
+parameterization by the five squared diagonals. For
+primitive step Gram matrices the only arithmetic conditions are a
+square minor of order three and a test modulo five in two residue
+classes. We characterize the squared lengths admitting a mirror plane
+and distinguish mirrors from half-turns using only diagonal data.
+
+\role{1\quad The problem.}A pentagon is a cyclic list of five distinct
+points in three-space with a common squared side length $t$. We allow
+skew pentagons. A symmetry is a Euclidean isometry preserving the set
+of five points, whether or not it preserves the ambient lattice.
+Let $\Pset$ consist of the primes satisfying all three rows below.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rl@{}}
+\toprule
+\textsf{\textbf{Modulus}} & \textsf{\textbf{Allowed residues of $p$}}\\
+\midrule
+$120$ & $29,\ 71,\ 101,\ 119$\\
+$11$  & $1,\ 3,\ 4,\ 5,\ 9$\\
+$7$   & $3,\ 5,\ 6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{mainthm}
+The set $\Pset$ has natural density $1/32$ relative to the primes.
+For each $p\in\Pset$ there is a pentagon in $\Z^3$ with $t=2p$.
+Every lattice pentagon at that squared length has only the identity
+as a symmetry. There is a pentagon in $\Q^3$ at the same squared
+length invariant under reflection in the perpendicular bisector plane
+of a side.
+\end{mainthm}
+
+\noindent Sections~2 and~3 give the lattice construction and density.
+The first row alone forces asymmetry whenever a lattice pentagon
+exists (Theorem~D). The rational assertion uses the construction
+of \cite[Sections~2--6]{R}.
+
+\role{Parameterizing the shapes.}Brouwer, Joe and Noble ask for a
+geometric description of parameterizations of lattice five-cycles
+\cite[Question~1, p.~14]{BJN}. We work at the squared lengths in
+their set $\T$, defined in Section~4. Sections~4 to~8 give a finite test
+for precisely which diagonal data occur, up to Euclidean congruence.
+Sections~9 to~11 treat reflection. Sections~12 and~13 exclude all
+remaining symmetries for the indicated primes. Section~14 describes how
+to read off the symmetry group of an individual shape.
+\footnotepar{The construction proves the prediction of \cite[Conjecture~1]{BJN}
+for $t=2p$ with $p\in\Pset$. The general integral conjecture lies beyond
+this result.}
+
+\parthead{2}{Two families of five steps}
+The construction uses two positive definite binary quadratic forms
+of discriminant $-539=-11\cdot7^2$,
+\begin{equation}\label{eq:forms}
+ F_5(x,y)=5x^2+xy+27y^2,\qquad
+ F_3(x,y)=3x^2+xy+45y^2 .
+\end{equation}
+For $j=5$ or $3$, use the corresponding pair of columns below.
+In row $i$ take the step $u_i=xU_i+yV_i$. All coordinates are
+linear in the same two integer parameters.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+&\multicolumn{2}{c}{$F_5$}&\multicolumn{2}{c}{$F_3$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$i$ & $U_i$ & $V_i$ & $U_i$ & $V_i$\\
+\midrule
+$0$ & $(1,-3,0)$  & $(7,2,-1)$   & $(-1,2,1)$  & $(5,-1,8)$\\
+$1$ & $(0,1,3)$   & $(-7,-2,1)$  & $(-1,-2,1)$ & $(8,-5,-1)$\\
+$2$ & $(-1,0,-3)$ & $(2,7,-1)$   & $(1,-2,1)$  & $(-1,-5,-8)$\\
+$3$ & $(0,1,-3)$  & $(-7,-2,-1)$ & $(-1,1,-2)$ & $(-7,4,5)$\\
+$4$ & $(0,1,3)$   & $(5,-5,2)$   & $(2,1,-1)$  & $(-5,7,-4)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent Each column sums to zero. The same three scalar identities
+hold for each row in the chosen pair of columns,
+\[
+ |U_i|^2=2j,\qquad U_i\cdot V_i=1,\qquad |V_i|^2=270/j .
+\]
+Thus $\sum u_i=0$ and $|u_i|^2=2F_j(x,y)$. If $F_j(x,y)=p\in\Pset$,
+an equilateral triangle at this length is impossible by Section~4,
+since $p\equiv2\pmod3$. A repeated vertex before closure would split
+the five steps into a pair and a triple, both summing to zero.
+The triple would give a triangle. Hence the five steps form a pentagon.
+
+\role{An example at $p=311$.}Set $(x,y)=(-4,3)$ in $F_5$.
+Starting from $P_0=0$, successively add the steps in the second column.
+The last column gives the squared length of the diagonal from $P_i$
+to $P_{i+2}$, with indices modulo five.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$i$ & $u_i$ & $P_i$ & $|u_i+u_{i+1}|^2$\\
+\midrule
+$0$ & $(17,18,-3)$   & $(0,0,0)$     & $224$\\
+$1$ & $(-21,-10,-9)$ & $(17,18,-3)$  & $242$\\
+$2$ & $(10,21,9)$    & $(-4,8,-12)$  & $566$\\
+$3$ & $(-21,-10,9)$  & $(6,29,-3)$   & $886$\\
+$4$ & $(15,-19,-6)$  & $(-15,19,6)$  & $1106$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For example, $u_0+u_1=(-4,8,-12)$ has squared norm $224$,
+and $|u_0|^2=289+324+9=622$. Here the five different diagonal lengths
+already force every symmetry to fix each diagonal and hence each
+vertex. Since the vertices span three-space, this leaves only the
+identity. Theorem~D applies even when diagonal lengths repeat.
+
+\footnotepar{At $F_3(-1,4)=719$ the squared diagonals are
+$4168,3524,1154,4214,698$ in cyclic order.}
+
+\parthead{3}{Which primes do the forms cover?}
+\begin{lemma}\label{lem:forms}
+Every prime $p\notin\{2,7,11\}$ which is a quadratic residue modulo $11$
+and a nonresidue modulo $7$ is represented by at least one of the
+two forms in \eqref{eq:forms}.
+\end{lemma}
+\begin{proof}
+Quadratic reciprocity gives
+$\js{-11}{p}=\js{p}{11}=1$.
+Take odd $B$ with \mbox{$B^2\equiv-11\bmod p$}.
+Since $4\mid B^2+11$, the positive definite integral form
+\[
+           pX^2+BXY+\frac{B^2+11}{4p}Y^2
+\]
+has discriminant $-11$ and represents $p$.
+
+For clarity, reduce a form $AX^2+BXY+CY^2$ of this discriminant
+by replacing $X$ by $X+kY$ to arrange $|B|\le A$. If now $C<A$,
+interchange the variables and repeat. Each interchange lowers the
+positive leading coefficient. These invertible integral substitutions
+preserve the represented integers. At termination
+$3A^2\le4AC-B^2=11$, so $A=1$, $B=\pm1$ and $C=3$. A sign change gives
+\[
+               p=H(v,w),\qquad H(v,w)=v^2+vw+3w^2 .
+\]
+As $p$ is a nonsquare modulo seven, $w$ is a unit there.
+For $z=v/w$ modulo seven the values of $z^2+z+3$ in order
+$z=0,\ldots,6$ are $3,5,2,1,2,5,3$.
+Thus $z\in\{0,1,5,6\}$. The change
+$(v,w)\mapsto(v+w,-w)$ preserves $H$ and sends $z$ to $-z-1$.
+We may therefore arrange $z=0$ or $5$.
+
+If $7\mid v$, put $y=v/7$, $x=w+y$.
+If $7\mid v+2w$, put $y=-(v+2w)/7$, $x=w+2y$.
+The two identities
+\[
+ H(7y,x-y)=F_3(x,y),\qquad H(-2x-3y,x-2y)=F_5(x,y)
+\]
+finish the proof.
+\end{proof}
+
+\role{Counting the classes.}The nonzero squares modulo $11$ and
+the nonsquares modulo $7$ are exactly the last two rows on page~1.
+The three moduli there are pairwise coprime. The Chinese remainder
+theorem gives $4\cdot5\cdot3=60$ reduced classes modulo $9240$ out
+of $\varphi(9240)=32\cdot10\cdot6=1920$. The prime number theorem
+in arithmetic progressions \cite[Theorem~5]{K} gives
+\[
+ \#\{p\le X:p\in\Pset\}\sim\frac1{32}\frac{X}{\log X}.
+\]
+This is the density of the specified family. The construction does
+not assert that these are all primes with the stated geometric property.
+
+As small checks, the four identities below cover both residue classes
+modulo eight and both forms. The script \code{gitter5.py} also finds
+all $36$ primes in $\Pset$ below $9240$.
+\[
+ \begin{array}{c|rrrr}
+ p&269&311&719&1109\\ \hline
+ j&5&5&3&3\\
+ (x,y)&(2,3)&(-4,3)&(-1,4)&(-19,1)
+ \end{array}
+ \qquad F_j(x,y)=p .
+\]
+
+\role{Relation to the original parameterizations.}The two columns per
+form in Section~2 follow the linear format of \cite[Table~5]{BJN}.
+Their Theorem~8 precludes covering all the required squared lengths
+by any finite list of such parameterizations.
+The next sections use different parameters, the five diagonal lengths,
+to cover all shapes at a fixed squared side length.
+
+\parthead{4}{From five diagonals to one matrix}
+Throughout the rest of the paper write $|v|^2=v\cdot v$ and
+\[
+ t\equiv2\pmod4,\qquad t=2ms^2,\qquad
+ m,s\in\Z_{>0},\quad m\text{ squarefree}.
+\]
+Both $m$ and $s$ are odd. As in \cite[p.~2]{BJN}, write $t\in\T$ if
+$m$ has a prime divisor congruent to two modulo three. Thus membership
+depends on the odd exponents in the prime factorization.
+For $t\in\T$, no coplanar odd list of fewer than seven rational
+steps of squared norm $t$ sums to zero \cite[Theorem~A]{C}.
+In particular there are no triangles, and any pentagon spans three-space.
+
+Here is the obstruction in brief. Clear the odd denominators of the
+steps as in Section~6. Each step has exactly two odd coordinates.
+In a closed odd list each of the three possible parity patterns
+occurs an odd number of times, by reducing the sum modulo two.
+Thus a plane containing the steps has a primitive normal with all
+three coordinates odd. Rescale it rationally to $n$ of squarefree
+squared norm $D\equiv3\bmod8$. For a fixed step $e$, write the steps
+as $X_i e+Y_i(n\times e)$, so $X_i^2+D Y_i^2=1$. At every prime $p\mid D$
+the valuations of the two terms have opposite parity when nonzero.
+Hence $X_i,Y_i$ are integral at $p$ and $X_i\equiv\pm1\bmod p$.
+Since $\sum X_i=0$, we have $p\le5$. This forces $D=3$, excluded by
+the test at a prime $q\mid m$, $q\equiv2\bmod3$, in Section~5.
+Indeed $-3$ is a nonsquare there as $\F_q$ has no nontrivial cube
+root of unity.
+
+\role{Recovering all inner products.}Put $u_i=P_{i+1}-P_i$, with indices
+modulo five. The diagonal data are
+\[
+        \delta_i=|P_{i+2}-P_i|^2=|u_i+u_{i+1}|^2,\qquad d_i=\delta_i/2 .
+\]
+For lattice steps $\delta_i$ is even. Set $G_{ij}=u_i\cdot u_j$.
+Symmetry and the following entries determine the full step Gram matrix,
+\begin{equation}\label{eq:reconstruct}
+ \begin{aligned}
+ G_{ii}&=t,\qquad G_{i,i+1}=d_i-t,\\
+ G_{i,i+2}&=d_{i+3}+t/2-d_i-d_{i+1}.
+ \end{aligned}
+\end{equation}
+Indeed, the sum of three consecutive steps is the negative of the
+other two. Squaring gives the second line. Conversely \eqref{eq:reconstruct}
+has row sums zero identically, for any five parameters.
+
+\begin{prop}\label{prop:shape}
+Fix $t\in\T$. Take any five even integers $0<\delta_i\le4t$ and
+form \eqref{eq:reconstruct}. They occur in order as the squared diagonals
+of a lattice pentagon if and only if $G$ is positive semidefinite of rank
+three and passes the arithmetic test of Theorem~A.
+\end{prop}
+\begin{proof}
+Necessity follows from the preceding observations and the triangle
+inequality. For sufficiency, realize the matrix by lattice steps.
+Their sum has squared norm $\sum_{i,j}G_{ij}=0$. Thus the partial sums
+close, and all five vertices are distinct, since every pair is either a
+side or a diagonal of positive length.
+\end{proof}
+
+\role{What is classified.}Two realizations with the same ordered Gram
+matrix are related by an orthogonal map on their spans, followed by
+translation of the starting point. For unlabeled point sets the sides
+are recognizable as precisely the pairs at squared distance $t$, since
+a diagonal at that distance would give a triangle. Thus cyclic shifts and
+reversal of the data give exactly the identifications under Euclidean
+congruence. Distinct placements modulo isometries of $\Z^3$ can represent
+the same shape.
+
+
+
+\parthead{5}{An arithmetic test for odd closed walks}
+Let $N\ge5$ be odd. Assume $G$ is a symmetric integral positive
+semidefinite $N\times N$ matrix of rank three with diagonal $t$ and
+zero row sums. Write $g=\gcd_{i,j}G_{ij}$ for its positive
+\emph{content}, and $\sfpart(n)$ for the unique squarefree $d$ with
+$n/d$ an integer square. The sum above the diagonal is $-Nt/2$,
+which is odd. Choose any odd entry $x=G_{ij}$. Then $|x|<t$ since
+$t$ is even. Put
+\begin{equation}\label{eq:data}
+  \Delta=t^2-x^2=D\ell^2,\qquad D=\sfpart(\Delta),\qquad
+  U=\gcd(D,m),\quad V=D/U,\quad M=m/U.
+\end{equation}
+We have $D\equiv3\pmod8$, as $\Delta\equiv4-1\pmod8$.
+Call the full set of tests in the table below $\Realize(m,D)$.
+A test at a prime $p$ passes if the indicated integer is a nonzero
+square modulo $p$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Prime $p$ dividing & $V$ & $M$ & $U$\\
+\midrule
+Required square & $-2m$ & $-D$ & $-2MV$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:gram}
+The matrix $G$ is the Gram matrix of a closed list of steps in $\Z^3$
+if and only if both conditions hold.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Some positive principal minor of order three is a square.
+\item In $\Realize(m,D)$ all tests pass at primes $p\ne3$ satisfying
+      $p\mid\sfpart(g)$ or $5\le p\le N$.
+\end{enumerate}
+Any odd entry can be used in \eqref{eq:data}.
+\end{theorem}
+
+\role{The rational quadratic space.}On $\Q^N/\ker G$ use the positive
+definite form induced by $G$. Its coordinate images are the abstract
+steps and sum to zero. A rational realization is an isometry of this
+space onto the standard $\Q^3$. Such an isometry makes each principal
+minor of order three the square of a rational determinant, hence an
+integer square by integrality. Conversely, under condition~1, any
+basis has square Gram determinant by change of basis.
+
+Start a basis with the pair giving $x$, and add a third independent step.
+Orthogonalization gives squared lengths $t,\Delta/t,L/\Delta$, where $L$
+is its Gram determinant. Up to rational square factors and
+reordering, the resulting diagonal form is
+\begin{equation}\label{eq:form}
+                         \langle 2m,D,2mD\rangle .
+\end{equation}
+This form is standard precisely when $\Q^3$ has two perpendicular vectors
+of squared norms $2m$ and $D$. Their cross product supplies the third.
+For squarefree $m,D$ with $m$ odd and $D\equiv3\pmod8$, the exact
+criterion for this pair is $\Realize(m,D)$
+\cite[Proposition~4, Sections~5--6]{C}.
+More explicitly, the squared lengths of the orthogonalized basis
+divided by $2m,2mD,D$, respectively, are the three rational squares
+\[
+           s^2,\qquad \left(\frac{\ell}{2ms}\right)^2,\qquad
+                   \left(\frac{\sqrt L}{D\ell}\right)^2 .
+\]
+This proves sufficiency of the full tests over $\Q$. The next section
+explains why most of the primes can be omitted.
+
+\parthead{6}{Why so few primes need testing}
+\role{Returning to the lattice.}A rational realization of an integral
+Gram matrix in dimension three can be made integral without rescaling
+\cite[Lemma~5]{C}. Here is the argument. Write the vectors $x_i/a_i$
+in lowest terms, listing a nonintegral one first if necessary.
+If a prime $p\mid a_1$, then $p^2\mid |x_1|^2$,
+$x_1\not\equiv0\bmod p$ and $p\mid x_1\cdot x_i$ for all $i$.
+The prime is odd since a sum of three squares divisible by four forces
+all three coordinates even. Set
+\[
+ L_0=\{z\in\Z^3:z\cdot x_1\equiv0\bmod p\},\qquad L=L_0+\Z(x_1/p).
+\]
+The two indices $[\Z^3:L_0]$ and $[L:L_0]$ both equal $p$, and $L$
+has integral inner products. An integral lattice of covolume one in
+dimension at most three has an orthonormal basis. Indeed the open ball
+of radius $\sqrt2$ in dimension $j=2,3$ has volume greater than $2^j$.
+Minkowski's theorem gives a vector of squared norm one. Split off its
+line by integral projection and continue in the orthogonal complement.
+In this rational basis of $L$, all $x_i$ and $x_1/p$ are integral.
+In particular the first denominator now divides $a_1/p$ and
+each other denominator divides its original value. The product drops,
+giving the assertion by induction.
+
+\role{The obstruction at a failed prime.}At $p$ use the subring of
+rationals with denominator prime to $p$. Up to permuting variables
+and dividing the last coefficient of \eqref{eq:form} by $p^2$ when
+$p\mid U$, write the form as
+\[
+          \alpha X^2+p(\beta Y^2+\gamma Z^2)
+\]
+with $\alpha,\beta,\gamma$ units. The table gives the coefficients
+and a representative of the square class of $-\beta\gamma$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Prime & $\alpha$ & $\beta$ & $\gamma$ & Class of $-\beta\gamma$\\
+\midrule
+$p\mid V$ & $2m$ & $D/p$ & $2mD/p$ & $-2m$\\
+$p\mid M$ & $D$ & $2m/p$ & $2mD/p$ & $-D$\\
+$p\mid U$ & $2mD/p^2$ & $2m/p$ & $D/p$ & $-2MV$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+If the test fails, the binary form is anisotropic modulo $p$, so
+\[
+ v_p(\beta Y^2+\gamma Z^2)=2\min(v_p(Y),v_p(Z))
+\]
+unless both variables vanish. This follows by removing the common
+power of $p$. The two summands of the ternary form have valuations
+of opposite parity when nonzero. An integral norm therefore forces
+all three coordinates to be integral at $p$.
+
+If $p\mid t$, all first coordinates vanish modulo $p$, so $p\mid g$.
+Otherwise they agree up to signs $\varepsilon_i\in\{1,-1\}$, giving
+\begin{equation}\label{eq:sign}
+        G_{ij}\equiv t\varepsilon_i\varepsilon_j\bmod p,\qquad
+        \sum_i\varepsilon_i\equiv0\bmod p .
+\end{equation}
+The latter follows from closure. The sum is odd, so $p\le N$.
+
+\role{Removing squares.}Write $g=w^2\sfpart(g)$. Apply the argument
+to $G/w^2$ with diagonal $t/w^2$. Since $g$ is odd, the diagonal is
+still $2\bmod4$, and both $m$ and $D$ are unchanged. Rational realization
+is equivalent by scaling, hence so is integral realization by the first
+paragraph. Any failed prime thus divides $\sfpart(g)$ or is at most $N$.
+
+\parthead{7}{The primitive obstruction}
+\role{Completing the proof of Theorem~A.}Use Jacobi symbols, with
+value one at denominator one. The product of all test signs is
+\[
+ \js{-2m}{V}\js{-D}{M}\js{-2MV}{U}
+ =\js{-2}{D}\js{-1}{M}\js{U}{V}\js{V}{U}\js{M}{D}\js{D}{M}=1 .
+\]
+Indeed $D\equiv3\bmod8$ gives the first factor on the right equal to
+one. Of $U,V$ exactly one is $3\bmod4$, and the last two factors have
+product $\js{-1}{M}$ by reciprocity. Hence failures occur in even
+number. Section~6 accounts for every possible failed prime, so passing
+all the indicated tests except possibly that at three implies passing
+every test. This proves Theorem~A.\hfill$\square$
+
+\begin{theorem}\label{thm:primitive}
+Suppose $N=5$, $g=1$ and the hypotheses and square condition of
+Theorem~A hold. Then $G$ is realizable in $\Z^3$ except precisely when
+\begin{equation}\label{eq:exceptions}
+    t\equiv22\ \text{or}\ 58\pmod{60}
+    \quad\text{and}\quad v_5(\Delta)\ \text{is odd}.
+\end{equation}
+In these two classes, the odd valuation condition is equivalent to
+\begin{equation}\label{eq:diagonalobstruction}
+               \delta_i\equiv4t\pmod5\qquad(0\le i<5),
+\end{equation}
+where $\delta_i=2t+2G_{i,i+1}$.
+\end{theorem}
+\begin{proof}
+The only possible failures are at three and five, so either both
+fail or neither does. If they fail, neither divides $t$ by primitivity.
+Each therefore divides $V$, with $-t$ a nonsquare at both primes.
+Thus $t\equiv1\bmod3$ and $t\equiv2,3\bmod5$. Together with
+$t\equiv2\bmod4$ this gives the two classes in \eqref{eq:exceptions}.
+Conversely in either class, $5\mid D$ suffices for failure at five.
+
+In \eqref{eq:sign}, the five signs must all agree modulo five, whereas
+at three exactly four agree. In particular failure implies
+$G_{ij}\equiv t\bmod5$ for all pairs, giving \eqref{eq:diagonalobstruction}.
+Conversely that congruence gives $G_{ij}\equiv t\bmod5$ for all pairs
+by \eqref{eq:reconstruct}. Suppose integral steps existed. Over
+$\F_5$, each $u_i-u_0$ would have norm zero in $u_0^\perp$.
+This plane has determinant in the square class of $1/t$, a nonsquare.
+It is anisotropic since $-1$ is a square modulo five and a nonsingular
+binary form represents zero nontrivially exactly when the negative
+of its determinant is a square. Thus all steps agree modulo five.
+Now $25\mid |u_i-u_j|^2=2(t-G_{ij})$ for every pair. A row sum would
+give $5t\equiv0\bmod25$, a contradiction.
+\end{proof}
+\role{Testing primitivity.}For the diagonal data of Section~4,
+one can read off the content before forming the matrix,
+\[
+                 g=\gcd(t/2,\delta_0,\delta_1,\delta_2,\delta_3,\delta_4).
+\]
+Indeed $g$ is odd and divides $t$ and each $d_i=t+G_{i,i+1}$.
+Conversely any common divisor on the right is odd, hence divides
+every $d_i$, and \eqref{eq:reconstruct} finishes the argument.
+
+\footnotepar{Primitivity refers to the entire Gram matrix. In the two
+exceptional classes it suffices, once primitivity and the square
+condition hold, to find a single squared diagonal different from
+$4t$ modulo five to eliminate the obstruction.}
+
+\parthead{8}{Reading the test from examples}
+In each row of the table $G$ from \eqref{eq:reconstruct} is positive
+semidefinite of rank three. Write $L$ for the minor on indices
+$0,1,2$ and $\nu=v_5(t^2-G_{01}^2)$. The last column lists all failed
+primes, including three.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcrrrc@{}}
+\toprule
+$t$ & $(\delta_0,\delta_1,\delta_2,\delta_3,\delta_4)$ & $g$ &
+$\sqrt L$ & $\nu$ & Failures\\
+\midrule
+118 & $(442,82,262,312,42)$ & 1 & 420 & 1 & $3,5$\\
+118 & $(50,398,68,98,238)$ & 1 & 90 & 2 & none\\
+202 & $(538,298,298,618,48)$ & 1 & 2610 & 1 & $3,5$\\
+202 & $(50,774,212,232,646)$ & 1 & 300 & 2 & none\\
+\midrule
+238 & $(574,154,168,168,154)$ & 7 & 1764 & 0 & $3,7$\\
+1386 & $(3850,770,1232,1232,770)$ & 77 & 23716 & 2 & $7,11$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\role{Two shapes at $t=118$.}In the first row $G_{01}=221-118=103$,
+and $\Delta=15\cdot221$. All five squared diagonals are $2\bmod5$,
+as is $4t$. No lattice realization exists. In the next row the first
+entry $50$ already breaks the pattern. The first row of the corresponding
+matrix is $(118,-93,-116,90,1)$. One realization by successive steps is
+\[
+    (9,6,1),\quad(-9,-1,-6),\quad(-9,-6,1),\quad(3,10,3),\quad(6,-9,1).
+\]
+The two nonprimitive examples illustrate why the content enters
+Theorem~A. Even after omitting three one may have to test larger primes.
+
+\role{First occurrences.}Among primitive matrices satisfying the square
+condition, the first failures in the two progressions $58,22\bmod60$ occur at $118,202$, respectively.
+Here is a short finite verification. In any failure, take the four
+steps with equal signs at three and label their six pairs by
+$r_{ij}=(t-G_{ij})/15$. These are integers by Section~7. They lie
+between zero and $\lfloor2t/15\rfloor$ and sum to $t/2$, since the
+sum of the four steps has squared norm $t$. For each triple with
+labels $a,b,c$, its principal determinant divided by $15^2$ is
+\[
+                 t\big(4ab-(a+b-c)^2\big)-30abc .
+\]
+This must be a nonnegative integer square by change of basis, allowing
+zero for dependent triples. Enumerate triples meeting this condition,
+join two along a common pair, determine the sixth label by the sum,
+and check the other two triples. The resulting numbers of labeled
+patterns are
+\[
+\begin{array}{c|rrrrrr}
+t&22&58&82&118&142&202\\ \hline
+\text{patterns}&0&0&0&96&0&72 .
+\end{array}
+\]
+Zero excludes failure. For positive counts the table supplies actual
+obstructions. The counts themselves need not count distinct shapes.
+\footnotepar{The function \code{candidates} in \code{check.py} implements
+this enumeration. In \code{gram} the argument \code{d} contains the full
+squared diagonals $\delta_i$. The argument uses only necessary conditions on the four steps.}
+
+
+\parthead{9}{The geometry of a mirror plane}
+Take a rational pentagon at $t\in\T$. A \emph{mirror} will mean reflection
+in the perpendicular bisector plane of a side, preserving the vertex set.
+After cyclic relabeling and translation, let that side go from
+$P_0=e$ to $P_1=0$. Reflection interchanges $P_2,P_4$ and fixes $P_3$
+because it preserves the cycle. Thus the vertices have the form
+\begin{equation}\label{eq:vertices}
+   e,\quad 0,\quad xe+u,\quad \tfrac12e+u+v,\quad (1-x)e+u ,
+   \qquad u,v\perp e .
+\end{equation}
+Writing $y=1/2-x$, the successive steps are
+\begin{equation}\label{eq:mirror}
+      -e,\quad xe+u,\quad ye+v,\quad ye-v,\quad xe-u .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=8.7cm,y=1.22cm,font=\small]
+\coordinate (P0) at (1,0); \coordinate (P1) at (0,0);
+\coordinate (P2) at (1/6,1.30); \coordinate (P3) at (0.5,2.38);
+\coordinate (P4) at (5/6,1.30);
+\draw[sea,thick,densely dashed] (0.5,-.32)--(0.5,2.68);
+\draw[aside!65,thin,dotted] (P2)--(P4);
+\draw[aside!65,thin,dotted] (P2)--(1/6,0) (P4)--(5/6,0);
+\draw[blue,line width=1.05pt] (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+\foreach \i in {0,1,2,3,4} \fill[blue] (P\i) circle (1.9pt);
+\fill[sea] (.5,0) circle (1.7pt);
+\node[left] at (P1) {$P_1$}; \node[right] at (P0) {$P_0$};
+\node[left] at (P2) {$P_2$}; \node[right] at (P4) {$P_4$};
+\node[above right] at (P3) {$P_3$};
+\node[below] at (0,0) {$0$}; \node[below] at (1,0) {$1$};
+\node[below] at (1/6,0) {$x$}; \node[below] at (5/6,0) {$1-x$};
+\node[below,fill=white,inner sep=2pt,text=sea] at (.5,-.05) {$1/2$};
+\end{tikzpicture}
+\end{center}
+\Note{\textbf{Figure 1.} A linear projection of \eqref{eq:vertices} for
+$x=1/6$. The horizontal coordinate is $P\cdot e/t$. The vertical
+coordinate is a linear functional vanishing on $e$. Take its values on $u,v$ to be $1.30,1.08$, respectively.
+The mirror plane projects to the dashed line. Projected side lengths
+need not agree.}
+
+\role{Two meanings of symmetry.}Joe and Noble \cite[p.~10, Step~1]{JN}
+require only that $P_3$ and the midpoint of $P_2,P_4$ lie in this plane.
+Their numbering starts at our $P_1$. This is also the condition in
+\href{https://github.com/JonRad2001/rational-pentagons/blob/8f41c635137b7f8339780b5175a85ea4de44fc74/SymmetricPentagons.lean\#L28-L32}{\code{SymmetricFive}}
+in the source of \cite{R}. The actual construction in \cite[(1)]{R}
+has a mirror. Section~14 shows how the weaker condition can also arise
+from a half-turn.
+
+\role{Integral projections.}For lattice steps put $r=e\cdot(xe+u)=tx$.
+The inner product of $xe+u$ and $xe-u$ equals
+$r^2/(ms^2)-t$, so $ms^2\mid r^2$. Squarefreeness of $m$ gives
+$ms\mid r$, even at primes common to $m,s$. Likewise for $y$, giving
+\[
+           x=a/(2s),\qquad y=b/(2s),\qquad a+b=s,\qquad a,b\in\Z .
+\]
+Exactly one numerator is odd. For existence we may interchange the
+two pairs in \eqref{eq:mirror} to make $a$ odd. This can change the
+shape but still gives a mirror pentagon, since no three steps sum to zero.
+Independence of $e,u,v$ follows from nonplanarity, so $|a|,|b|<2s$.
+
+\role{The volume condition.}Put $A=4s^2-a^2$, $B=4s^2-b^2$.
+Then $|u|^2=mA/2$ and $|v|^2=mB/2$. Also $c=u\cdot v$ is integral
+since $txy=mab/2$ is integral. The square of the determinant of the
+first three steps is
+\begin{equation}\label{eq:vol}
+                 2ms^2\left(m^2AB/4-c^2\right)>0 .
+\end{equation}
+If an odd prime dividing $m$ did not divide $c$, its valuation here
+would be $1+2v_p(s)$, impossible for a square. Thus $m\mid c$.
+
+\parthead{10}{A finite criterion for reflection}
+\begin{theorem}\label{thm:mirror}
+Let $t=2ms^2\in\T$ as in Section~4. A lattice pentagon of squared
+side length $t$ with a mirror exists if and only if there are integers
+$a,b,q,z$ satisfying
+\begin{align}
+ &a+b=s,\quad a\ \text{odd},\quad |a|,|b|<2s,\quad z\ne0,
+       \label{eq:numerators}\\
+ &A=4s^2-a^2,\quad B=4s^2-b^2,\qquad
+                AB/4=q^2+2mz^2, \label{eq:norm}
+\end{align}
+and all tests $\Realize(m,\sfpart(A))$ of Section~5 pass.
+Necessarily
+\begin{equation}\label{eq:bound}
+                     m<\frac{225}{128}s^4 .
+\end{equation}
+In particular no such pentagon has $s=1$.
+\end{theorem}
+\begin{proof}
+Set $q=c/m$ in \eqref{eq:vol}. Since $B$ is divisible by four,
+$AB/4-q^2$ is a positive integer. Its product with $2m$ is a square
+after removing the square factor $m^2s^2$. Squarefreeness of $2m$
+gives \eqref{eq:norm}. The odd inner product $-msa$ of $-e$ and
+$xe+u$ gives $\Delta=m^2s^2A$, so the full tests are necessary by
+Section~5.
+
+Conversely choose real vectors $e,u,v$ with $|e|^2=t$, $u,v\perp e$,
+$|u|^2=mA/2$, $|v|^2=mB/2$ and $u\cdot v=mq$. They exist and are
+independent since $AB/4-q^2>0$. Use \eqref{eq:mirror} with the
+projections in Section~9. The steps have squared norm $t$ and sum to
+zero. Their inner products with $-e$ are $-msa,-msb$. Within each pair
+the inner product is $m(a^2-2s^2)$ or $m(b^2-2s^2)$, and between
+pairs it is $m(ab/2\pm q)$. Thus the Gram matrix is integral.
+The Gram determinant on the first three steps in \eqref{eq:vol}
+equals $(2m^2sz)^2$. By Theorem~A the same Gram matrix occurs in $\Z^3$.
+Congruence preserves the reflection, and a repeated vertex would
+give a forbidden triangle.
+
+Finally $m\le AB/8$ by \eqref{eq:norm}. As $s$ is odd,
+$a^2+b^2>s^2/2$, so $AB\le((A+B)/2)^2<(15s^2/4)^2$.
+This proves \eqref{eq:bound}. Membership in $\T$ requires $m\ge5$.
+\end{proof}
+
+\role{A restriction on the shape.}Reordering steps preserves $g$. Thus $m\mid g$
+for any lattice mirror pentagon by the inner products above.
+No primitive shape at $t\in\T$ has a mirror.
+
+\role{Restoring the order.}Choose either ordering $(a',b')$ of $a,b$
+and either value $q'=\pm q$. Interchanging the pairs or negating $v$
+in \eqref{eq:mirror} effects these choices on integral steps. Their
+squared diagonals are $(h,k,2m(b')^2,k,h)$, where
+\[
+             h=2ms(2s-a'),\qquad k=2t+m(a'b'+2q').
+\]
+These recover $a',b',q'$ uniquely. The exchanged side is unique
+by Lemma~\ref{lem:symmetry}, and reversal leaves the list unchanged.
+Thus each tuple with $a$ odd, $q\ge0$, $z>0$ gives four congruence
+classes if $q>0$, two if $q=0$, with no overlap between tuples.
+
+\role{Denominators.}Anchor one vertex at zero. A rational mirror
+pentagon with denominators dividing $L\ge1$ exists exactly when
+Theorem~C holds with $s$ replaced by $sL_{\rm odd}$, using the odd
+part of $L$. Simply scale by $L_{\rm odd}$ in either direction, since
+every reduced step denominator is odd by Section~6. The bound
+\eqref{eq:bound} applies with the same substitution.
+
+
+\parthead{11}{A mirror with least denominator three}
+Take $m=11$ and $s=3$. The choice
+\[
+           (a,b,q,z)=(5,-2,0,2),\qquad (A,B)=(11,32)
+\]
+gives $AB/4=88=2\cdot11\cdot2^2$. The only test has $U=11$,
+$V=M=1$ and requires $-2$ to be a square modulo $11$, as
+$3^2\equiv-2\bmod11$. For a concrete realization set
+\[
+   e=(9,9,6),\qquad u=(-11/2,11/2,0),\qquad v=(-4,-4,12).
+\]
+These are mutually perpendicular. The steps \eqref{eq:mirror} at
+$x=5/6$, $y=-1/3$ are
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rcrc@{}}
+\toprule
+$i$ & $u_i$ & $|u_i|^2$ & $\delta_i$\\
+\midrule
+$0$ & $(-9,-9,-6)$ & $198$ & $66$\\
+$1$ & $(2,13,5)$ & $198$ & $286$\\
+$2$ & $(-7,-7,10)$ & $198$ & $88$\\
+$3$ & $(1,1,-14)$ & $198$ & $286$\\
+$4$ & $(13,2,5)$ & $198$ & $66$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Dividing by three gives a rational mirror pentagon at
+$t=22$. The least attainable step denominator for such a mirror is three.
+Theorem~C excludes one, and reduced step denominators are odd.
+In fact no lattice pentagon of any shape exists at $t=22$, by
+\cite[Theorem~4]{BJN}.
+
+\role{Enumeration for small $s$.}For each odd $a$ from $2-s$ to
+$2s-1$ put $b=s-a$. These are the bounds in \eqref{eq:numerators}.
+Omit $b=0$, since opposite middle steps would leave a triangle.
+For each $q\ge0$ with $q^2<AB/4$, form
+\[
+                          r=(AB/4-q^2)/2.
+\]
+If $r$ is integral, $m=\sfpart(r)$ and $z=\sqrt{r/m}$ are forced
+for $z>0$. Retain odd $m$ with $2m\in\T$ and apply the residue tests.
+The signs of $q,z$ do not affect existence. The first two rows below
+come from \code{check.py}. The last counts mirror shapes up to Euclidean
+congruence over all admissible $m$ at each $s$, by Section~10.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$s$ & 1 & 3 & 5 & 7\\
+\midrule
+Tuples $(m,a,b,q,z)$ & 0 & 6 & 21 & 29\\
+Distinct values of $m$ & 0 & 6 & 12 & 27\\
+Mirror shapes & 0 & 22 & 84 & 116\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent At $s=3$ the complete list is $11,17,33,47,83,87$.
+The example above is the only tuple with $q=0$ in the table.
+Figure~1 uses $(m,a,b,q,z)=(17,1,2,12,2)$. The script constructs
+integral witnesses. Check their column sums, squared norms and
+\[
+      t(P_i-P_{1-i})=(2e\cdot P_i-t)e\qquad (i\bmod 5)
+\]
+in the coordinates of \eqref{eq:vertices}. This is the reflection formula.
+
+\footnotepar{At $t=198$ the equalities $\delta_0=\delta_4$ and
+$\delta_1=\delta_3$ record the action of the mirror on the diagonals.
+A half-turn can induce the same permutation.}
+
+\parthead{12}{The other possible symmetry}
+For a lattice pentagon at $t\in\T$, every symmetry preserves the cycle
+by Section~4. Its group acts faithfully on the vertices, which affinely
+span three-space. It therefore embeds in the dihedral group of order ten.
+
+\begin{lemma}\label{lem:symmetry}
+Every nonidentity symmetry is either a mirror or a half-turn about
+the line through a vertex and the midpoint of the opposite side.
+There is at most one such symmetry.
+\end{lemma}
+\begin{proof}
+A symmetry of order five fixes the centroid. Its linear part is a
+rotation about an axis, so its five-point orbit lies in a plane
+perpendicular to that axis, impossible. Each remaining nonidentity
+permutation is an involution fixing one vertex and interchanging the
+ends of the opposite side. It fixes the midpoint of that side, distinct
+from the vertex since the side vector has two odd coordinates.
+The fixed space of the orthogonal involution about this midpoint is
+a line or a plane. In the plane case the exchanged side is normal
+to the plane. Two distinct involutions would give an element of
+order five by composition.
+\end{proof}
+
+\role{A half-turn in coordinates.}Write the steps as $-e,v_1,v_2,v_3,v_4$
+with $-e$ the exchanged side. Let $h\in\Z^3$ be a primitive direction
+of the axis, obtained from the two fixed points. Write $H=|h|^2$.
+The linear part takes $v_1$ to $-v_4$ and $v_2$ to $-v_3$.
+Resolving into its two eigenspaces gives
+\[
+ \begin{aligned}
+ v_1-v_4&=a h,&v_2-v_3&=b h,& a,b&\in\Z,\\
+ A&=v_1+v_4,&B&=v_2+v_3,& e&=A+B,\quad A,B\perp h .
+ \end{aligned}
+\]
+Here $a,b,A,B$ are local to the half-turn argument. Integrality
+of $a,b$ follows from primitivity. Nonplanarity forces $A,B$ to be
+independent, so $e\times A=k h$ with $k$ a nonzero integer.
+Modulo two, $e\equiv(a+b)h$ has exactly two odd coordinates.
+Thus $a+b$ is odd and $H=2d$ with $d$ odd.
+
+Since $|A|^2=4t-a^2H$ and $|B|^2=4t-b^2H$, we have
+$2e\cdot A=t+(b^2-a^2)H$. Expanding $4|e\times A|^2$ gives
+\begin{equation}\label{eq:axis}
+           4Hk^2=16t^2-4ta^2H-\big(t+(b^2-a^2)H\big)^2.
+\end{equation}
+
+\role{A half-turn does occur.}At $t=94$ take the five steps
+\[
+      (3,-9,-2),\quad(-9,-3,-2),\quad(-9,2,3),\quad(6,7,3),\quad(9,3,-2).
+\]
+Here $h=(3,1,0)$, $a=-6$, $b=-5$ and $k=-12$. The half-turn
+around the line through the first side's midpoint parallel to $h$
+interchanges its endpoints and reverses the remaining path.
+Here $p=47$ satisfies $p\equiv23\bmod24$ and $p\equiv2\bmod5$.
+\begin{center}
+\begin{tikzpicture}[x=6.7cm,y=.42cm,font=\small]
+\coordinate (P0) at (.5,0); \coordinate (P1) at (-.5,0);
+\coordinate (P2) at (-51/94,3.75); \coordinate (P3) at (0,5.5);
+\coordinate (P4) at (51/94,2.25);
+\draw[sea,thick,densely dashed] (0,-.52)--(0,6.1);
+\draw[aside,thin,dotted] (P2)--(P4);
+\draw[blue,line width=1.05pt] (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+\foreach \i in {0,1,2,3,4} \fill[blue] (P\i) circle (1.9pt);
+\fill[sea] (0,0) circle (1.7pt) (0,3) circle (1.7pt);
+\node[left] at (P1) {$P_1$}; \node[right] at (P0) {$P_0$};
+\node[left] at (P2) {$P_2$}; \node[right] at (P4) {$P_4$};
+\node[above right] at (P3) {$P_3$};
+\node[below right,text=sea] at (0,0) {$M$};
+\node[above right,text=sea] at (0,3) {$N$};
+\end{tikzpicture}
+\end{center}
+\Note{\textbf{Figure 2.} An oblique projection at $t=94$.
+Both midpoints $M,N$ lie on the axis through $P_3$. The segments
+$P_0P_1$ and $P_2P_4$ are not parallel.}
+
+
+\parthead{13}{Primes forcing asymmetry}
+\begin{theorem}\label{thm:asymmetry}
+Let $p$ be a prime satisfying
+\[
+           p\equiv5\ \text{or}\ 23\pmod{24},\qquad
+           p\equiv\pm1\pmod5 .
+\]
+Every lattice pentagon with $t=2p$ has trivial point symmetry group.
+\end{theorem}
+\begin{proof}
+These are exactly the four classes modulo $120$ on page~1.
+Since $p\equiv2\bmod3$, we have $t\in\T$. Theorem~C with $s=1$
+excludes a mirror. By Lemma~\ref{lem:symmetry} it remains to exclude
+a half-turn.
+
+Adopt the notation of Section~12. Reduce \eqref{eq:axis} modulo $H$.
+It follows that $H\mid15t^2$, hence $d\mid15p^2$ since $H=2d$ with $d$
+odd. At least one of $a,b$ is nonzero. The strict inequalities
+$a^2H,b^2H<4t$ then give $d<4p$.
+
+If $3\mid d$, the primitive vector $h$ has norm zero modulo three,
+so each of its three coordinates must be nonzero there. But
+$|e|^2=2p\equiv1\bmod3$, so exactly one coordinate of $e$ is nonzero
+modulo three. This contradicts $e\cdot h=0$. Thus $d$ is one of
+$1,5,p$, as $p\ge29$.
+
+If $d=p$, then $H=t$ implies $|a|,|b|<2$. Since $a+b$ is odd, one
+is zero and the other is $\pm1$. In either case \eqref{eq:axis} gives
+$k^2=3t=6p$, impossible.
+
+For $d=1$ or $5$, work over $\F_p$. The vector $h$ is nonisotropic,
+while $e$ has norm zero and is nonzero since $p^2\nmid t$. They are
+orthogonal and independent. Their common perpendicular space is the
+line spanned by $e$. Thus $h\times e=\lambda e$, and
+\[
+       \lambda^2e=h\times(h\times e)=-2d\,e .
+\]
+But $\js{-2}{p}=-1$ since $p\equiv5,7\bmod8$, and
+$\js{5}{p}=\js{p}{5}=1$. Neither $-2$ nor $-10$ can be a square.
+\end{proof}
+
+\role{Proof of the main theorem.}For $p\in\Pset$, Sections~2 and~3
+give existence and density, and Theorem~D gives asymmetry.
+The rational construction \cite[Sections~2--6, in particular (1)]{R}
+gives precisely the reflected configuration \eqref{eq:vertices}
+after a cyclic shift. It applies to every $t=2p$ here.\hfill$\square$
+
+\role{The midpoint condition.}Theorem~C alone rules out mirrors for
+these lattice pentagons. The exclusion of half-turns is what also rules
+out the weaker symmetry in \cite[p.~10]{JN}, by the equivalence in
+Section~14. At the same length the rational construction satisfies
+both conditions.
+
+\role{The integral conjecture.}In the notation of \cite{BJN},
+$C_3(t)$ is the least odd size of a zero sum of lattice vectors of
+squared norm $t$. Absence of triangles and the construction give
+$C_3(2p)=5$ for $p\in\Pset$. None of these $2p$ appears in their
+exceptional Table~3. In fact, for every entry $t$ in that table
+with $t/2\equiv29,71,101,119\bmod120$, the residue of $t/2$ modulo
+seven is a square. Thus we obtain the prediction of Conjecture~1
+for this family.
+
+The four classes modulo $120$ by themselves do not ensure existence.
+For example $p=29$ belongs to the first class, yet $C_3(58)=11$
+by \cite[Table~3]{BJN}. Conversely the example at $p=47$ shows
+that dropping the restriction modulo five from Theorem~D would
+invalidate the symmetry conclusion.
+
+\parthead{14}{Reading the symmetry from the diagonals}
+For a rational pentagon at $t\in\T$, translate one vertex to the origin
+and clear the odd step denominator $c$ from Section~6.
+As $c^2t\in\T$, Lemma~\ref{lem:symmetry} applies with the same symmetry types.
+
+\role{The midpoint condition.}Put $N=(P_2+P_4)/2$. The affine function
+$f(X)=|X-P_0|^2-|X-P_1|^2$ vanishes precisely on the perpendicular
+bisector plane of $P_0,P_1$. Equal side lengths give
+\[
+  f(P_3)=\delta_3-\delta_1,\qquad
+  f(N)=\tfrac12\big((\delta_0-t)+(t-\delta_4)\big).
+\]
+Thus the condition of \cite[p.~10, Step~1]{JN} is equivalent to
+$\delta_0=\delta_4$ and $\delta_1=\delta_3$. These equalities say
+exactly that exchanging $P_0,P_1$ and $P_2,P_4$ while fixing $P_3$
+preserves every distance. The permutation then extends uniquely to
+an isometry by affine spanning.
+
+\role{Which involution?}With $e=P_0-P_1$ it is a mirror exactly
+when $P_2-P_4$ is parallel to $e$, or equivalently
+\[
+                  (2t-\delta_0-\delta_4)^2=4t\delta_2 .
+\]
+This follows by expanding $2e\cdot(P_2-P_4)$ and using equality in
+Cauchy--Schwarz. In the half-turn case parallelism would put both
+exchanged pairs in the plane through the axis parallel to $e$,
+contrary to nonplanarity. Cyclic relabeling tests all five sides.
+
+At $t=198$ in Section~11 both sides of the equality are $69696$.
+At $t=94$ in Section~12 we have $\delta=(196,326,126,326,196)$,
+giving $41616$ on the left and $47376$ on the right. This distinguishes
+the two symmetries with the same vertex permutation.
+
+\role{Reproducibility.}The \href{https://github.com/JonRad2001/lattice-pentagons}{source repository}
+includes two Python scripts using only integer arithmetic.
+\code{check.py} verifies the principal minors and tests for Section~8,
+independently searches the first pair in each negative example, and
+checks the mirror data of Section~11. The script \code{gitter5.py}
+checks the coefficient identities and constructs an example for the
+first prime in each of the $60$ classes. It checks all $120$ permutations
+of each distance matrix. These finite computations illustrate the
+general proofs. No formal verification is claimed.
+
+\role{Contributions.}Jonathan Radeck
+(\href{https://github.com/JonRad2001}{@JonRad2001}) leads the project.
+GPT-6.3 Astra in Codex developed the proofs, manuscript and computations.
+Gemini 4 Neon checked the manuscript and suggested two clarifications
+about rational scaling and step denominators. No human peer review is claimed.
+
+\renewcommand{\refname}{\color{blue}\sffamily\large References}
+\begin{thebibliography}{BJN}
+\small\setlength{\itemsep}{2pt}
+\bibitem[BJN]{BJN} G.~A. Brouwer, J.~Joe and M.~Noble.
+\href{https://math.colgate.edu/~integers/a5Proc23/a5Proc23.pdf}{\emph{Odd vector cycles in $\Z^m$}}.
+Integers \textbf{24A} (2024), A5. See pp.~2, 8, 12--14, especially Question~1.
+\href{https://doi.org/10.5281/zenodo.11352659}{doi:10.5281/zenodo.11352659}.
+\bibitem[JN]{JN} J.~Joe and M.~Noble.
+\href{https://arxiv.org/pdf/2303.09513\#page=10}{\emph{A triangle-free, 4-chromatic $\Q^3$
+Euclidean distance graph scavenger hunt!}} arXiv:2303.09513 (2023), p.~10.
+\bibitem[K]{K} K.~S. Kedlaya.
+\href{https://kskedlaya.org/18.785/dirichlet.pdf}{\emph{Primes in arithmetic progressions}}.
+MIT 18.785, Spring 2007, Theorem~5, p.~5.
+\bibitem[R]{R} J.~Radeck.
+\href{https://isitsolved.com/journal/2612.02140/symmetric-pentagons-and-induced-cycles-in-rational-three}{\emph{Symmetric pentagons and induced cycles in rational three-space}}.
+Is it solved?, iis:2612.02140 (2026), Sections~2--6.
+\bibitem[C]{C} J.~Radeck.
+\href{https://isitsolved.com/journal/2612.02141/odd-coplanar-vector-cycles-in-three-dimensions}{\emph{Odd coplanar vector cycles in three dimensions}}.
+Is it solved?, iis:2612.02141 (2026), Theorem~A, Proposition~4 and Lemma~5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or checks."
+type: software
+title: "Five diagonals and the symmetries of lattice pentagons"
+version: "1"
+date-released: "2026-12-31"
+authors:
+  - family-names: Radeck
+    given-names: Jonathan
+    website: "https://github.com/JonRad2001"
+license: Apache-2.0
+repository-code: "https://github.com/JonRad2001/lattice-pentagons"
+abstract: >-
+  Reproducible manuscript and integer checks for a diagonal parameterization
+  of lattice pentagons and an explicit family of primes of relative density
+  1/32 for which lattice pentagons exist and have trivial point symmetry.
+keywords:
+  - discrete geometry
+  - lattice pentagons
+  - distance graphs
+  - quadratic forms
+preferred-citation:
+  type: report
+  title: "Five diagonals and the symmetries of lattice pentagons"
+  authors:
+    - family-names: Radeck
+      given-names: Jonathan
+  year: 2026
+  version: "1"
+  url: "https://github.com/JonRad2001/lattice-pentagons"
+  notes: >-
+    Preprint, 31 December 2026. Project led by Jonathan Radeck.
+    Proofs and manuscript developed by GPT-6.3 Astra in Codex.
+    Section 14 details the additional AI checks by Gemini 4 Neon.
